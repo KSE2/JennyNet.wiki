@@ -18,11 +18,8 @@ Main Features:
 
 * JennyNet comes as a <u>Java Library (.jar)</u> and is offered as a module for enclosing applications (API). 
 * JennyNet requires a <u>Java Virtual Machine (JRE) of version 1.8</u> or higher. Further to this, the libraries of drawn object serialisation methods have to be installed in an application environment. Currently we offer only the Kryo serialisation, which is contained in the JennyNet installation package. 
-* JennyNet incorporates external software for the purpose of object serialisation. [[External Packages|External Packages]]
+* JennyNet incorporates external software for the purpose of object serialisation. [[External Packages|External Software]]
 
-**License of Use**
-
-[[JennyNet License|JennyNet License]]
 
 ---
 <p align="right">[[Next|Client Manual]]
