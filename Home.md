@@ -4,7 +4,6 @@ JennyNet Portal
 
 **Documents**
 - [[User Manual|User Manual]]
-- [[Developer Docs|Developer Documents]]
 - [[Roadmap|Roadmap]]
 
 **External References**
