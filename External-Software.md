@@ -1,7 +1,7 @@
 External Software Notice
 ----------------
 
-**Kryo 2.22**  
+**Kryo 4.0.3**  
 <font color="brown">On behalf of the [Kryo](http://code.google.com/p/kryo/) project the following legal notice is published:</font>  
 <i>Copyright (c) 2008 by Nathan Sweet
 All rights reserved.
@@ -17,7 +17,7 @@ All rights reserved.
 License: [BSD-3-clause](http://opensource.org/licenses/BSD-3-Clause)
 </i>
 
-**Objenesis 1.2**  
+**Objenesis 2.1**  
 <font color="brown">On behalf of the [Objenesis](http://objenesis.org/) project the following legal notice is published:</font>  
 _Copyright (c) 2003-2013, Objenesis Team and all contributors_
 
