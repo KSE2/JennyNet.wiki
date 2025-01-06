@@ -2,7 +2,7 @@ External Software Notice
 ----------------
 
 **Kryo 4.0.3**  
-<font color="brown">On behalf of the [Kryo](http://code.google.com/p/kryo/) project the following legal notice is published:</font>  
+<font color="brown">On behalf of the [Kryo](https://github.com/EsotericSoftware/kryo) project the following legal notice is published:</font>  
 <i>Copyright (c) 2008 by Nathan Sweet
 All rights reserved.
 
