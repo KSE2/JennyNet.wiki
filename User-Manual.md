@@ -11,3 +11,6 @@ JennyNet User Manual
 [[Parameter Settings|Parameter Settings]]  
 [[Transmission Speed|Transmission Speed]]  
 [[Error Codes|error codes]]  
+
+---
+<p align="right">[[Home|Home]] | [[Next|Manual Overview]]
