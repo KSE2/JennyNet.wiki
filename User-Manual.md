@@ -2,6 +2,7 @@ JennyNet User Manual
 =====
 
 [[Overview|Manual Overview]]  
+[[Setup and Strategies|Setup Manual]]  
 [[Client|Client Manual]]  
 [[Server|Server Manual]]  
 [[Connections|Connections Manual]]  
