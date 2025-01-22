@@ -1,1 +1,0 @@
-<p align="right">[[Prev|Home]] | [[Next|Setup Manual]] 
