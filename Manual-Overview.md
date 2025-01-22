@@ -6,7 +6,7 @@ JennyNet is an object data and file transport layer written in Java and performe
 Main Features:
 
 - two standard serialisation methods: a) Java Serialization framework, and b) [Kryo](https://github.com/EsotericSoftware/kryo) serialisation; plus a void slot for custom serialisations.
-- automated serialisation/de-serialisation of Java objects of registered classes.
+- automated serialisation/de-serialisation of Java objects and object graphs of registered classes.
 - comfortable "background" file transfers (won't affect object communication).
 - highly reactive interface; does not block application when large or multiple objects or files are being transmitted.
 - 5 priority channels for object and file transmissions; sending actions are performed with priority attributes. This allows data to be instantly preferred to ongoing transmissions of a lower priority channel. 
@@ -17,9 +17,10 @@ Main Features:
 
 **Release and Requirements**
 
-* JennyNet comes as a <u>Java Library (.jar)</u> and is offered as a module for enclosing applications (API). 
-* JennyNet requires a <u>Java Virtual Machine (JRE) of version 1.8</u> or higher. If Kryo is to be used, the required libraries have to be installed in the application environment. 
-* JennyNet incorporates external software for the purpose of object serialisation. [[External Packages|External Software]]
+* JennyNet comes as a <u>Java Library (.jar)</u> and is offered as a module for enclosing applications (API), size of 150 KiB. 
+* JennyNet can be used out-of-the-box (single package) using Java-serialisation.
+* JennyNet requires a <u>Java Virtual Machine (JRE) of version 1.8</u> or higher.
+* JennyNet requires external software for the optional use of Kryo-serialisation. [[External Packages|External Software]]
 
 
 ---
