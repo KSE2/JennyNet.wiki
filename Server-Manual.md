@@ -142,4 +142,4 @@ After starting a <code>Connection</code> rendered by a <code>Server</code> insta
 Taking advantage of its registry, the <code>Server</code> class offers methods to send objects or actions to the entire set of registered connections in a single call. The following send actions can be performed on the set of connections: PING, TEMPO, OBJECT, OBJECT-PRIORITY, FILE. 
 
 ---
-<p align="right">[[Prev|Client Manual]] | [[Next|Connections Manual]] 
+<p align="right">[[Home|User Manual]] | [[Prev|Client Manual]] | [[Next|Connections Manual]] 
