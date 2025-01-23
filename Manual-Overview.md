@@ -26,4 +26,4 @@ Main Features:
 
 
 ---
-<p align="right">[[Home|Home]] | [[Prev|User Manual]] | [[Next|Setup Manual]]
+<p align="right">[[Home|User Manual]] | [[Prev|User Manual]] | [[Next|Setup Manual]]
