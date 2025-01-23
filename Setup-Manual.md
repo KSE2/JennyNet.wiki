@@ -21,4 +21,4 @@ The communication service has two major parts, object transfer and file transfer
 **Required Attention**
 
 ---
-<p align="right">[[Home|Home]] | [[Prev|Manual Overview]] | [[Next|Client Manual]]
+<p align="right">[[Home|User Manual]] | [[Prev|Manual Overview]] | [[Next|Client Manual]]
