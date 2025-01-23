@@ -53,6 +53,5 @@ Connecting may fail due to timeout, unavailability of the given server address o
 **Communicating over the Connection Interface**
 
 <code>Client</code> is an extension of class <code>ConnectionImpl</code> implementing the <code>IClient</code> interface. In fact it is just a <code>Connection</code> with socket creation and connecting ability. JennyNet connections on client and server side share the same communication interface and potential. Details on how to use them are to be found on the [[Connections|Connections Manual]] page.
-
 ---
-<p align="right">[[Prev|Manual Overview]] | [[Next|Server Manual]] 
+<p align="right">[[Home|User Manual]] | [[Prev|Setup Overview]] | [[Next|Server Manual]] 
