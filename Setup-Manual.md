@@ -13,7 +13,7 @@ A connection offers services to an application. The first communication services
 ***Object Transfer*** requires the classes of objects to be transferred to be registered at the sending connection's serialisation device.  Serialisation devices are objects of the *Serialization* interface which are associated to a connection. These objects realise serialisation and de-serialisation of transfer-objects and take on the registrations of their types. The registration can be performed specialising at a particular connection or on a generic level in the `JennyNet` class, where default serialisation devices can be retrieved and used. The default devices are copied into connections when these are instantiated. Later modifications of default devices will not change existing connections.
 
 ### Connection Parameters
-
+Connection-parameters are a tool to fine-tune the behaviour of a `Connection` through setting parameter values or activating special services which the implementation is capable of. Connection-parameter sets are available at different places and abstraction levels. Each connection has its own set of parameters which can be adjusted to special needs. In the beginning, when a connection is initialised, a copy of a current default parameter set is created and placed into the connection. These generic sets are available at 1) `JennyNet` global class, referred to by `Client` and `Server`, and 2) each `Server` instance, referred to by `ServerConnection`.
 
 
 ### Application Design
