@@ -1,24 +1,24 @@
 JennyNet Setup Strategies
 --------
-JennyNet is easily set up but a few considerations have to be made in order to make the layer function as to your expectations.
+JennyNet is easily set up but a few considerations have to be made in order to make the layer function to your expectations.
 
-**Basic Workings**
+### Basic Workings
 
-In order to setup the layer, an understanding is required about its basic workings. 
+In order to setup the layer, an understanding is required about its basic workings. Communication between the local and the remote layer occurs through "connections" (type `Connection`). A connection is defined by two socket addresses, the local and the remote. A socket address is a host-address and a port number. Multiple connections can be set up in the local layer and they are always a `Client`. In order to establish a connection a client addresses a `Server` as remote partner. When the link between the hosts is made, the remote layer also establishes a connection through the server. The server only creates a connection when a call is made from a client. A connection rendered by a server complies with the `ServerConnection` interface, an extension of `Connection`. Referencing the same host for client and server, and running both client and server in the same program, is all possible.
 
-The communication service has two major parts, object transfer and file transfer. Each of these parts require some setup activity before they can be used. 
+A connection offers services to an application. The first communication services are sending of objects (instances of serialisable classes) and sending of files. Each of these parts require some setup activity before they can be used. 
 
-***File Transfer*** requires for the receiving layer to define a "landing zone" for incoming files. The zone has to be named as a writeable folder in the file-system; it is set as property TRANSFER_ROOT_PATH in a connection's parameters (method *setFileRootDir*). The sending connection has no restrictions to send files.
+***File Transfer*** requires for the receiving layer to define a "landing zone" for incoming files. The zone has to be named as a writeable folder in the file-system; it is set as property TRANSFER_ROOT_PATH in a connection's parameters (`ConnectionParameters.setFileRootDir()`). The sending layer has no restrictions to send files.
 
-***Object Transfer*** requires the classes of objects to be transferred to be registered at the sending connection's serialisation device.  Serialisation devices are objects of the *Serialization* interface which are associated to a connection. These objects realise serialisation and de-serialisation of transfer-objects and take on the registrations of their types. The registration can be performed specialising at a particular connection or on a generic level in the *JennyNet* class, where default serialisation devices can be retrieved and used. The default devices are copied into connections when connections are instantiated. Later modifications of default devices will not change existing connections.
+***Object Transfer*** requires the classes of objects to be transferred to be registered at the sending connection's serialisation device.  Serialisation devices are objects of the *Serialization* interface which are associated to a connection. These objects realise serialisation and de-serialisation of transfer-objects and take on the registrations of their types. The registration can be performed specialising at a particular connection or on a generic level in the `JennyNet` class, where default serialisation devices can be retrieved and used. The default devices are copied into connections when these are instantiated. Later modifications of default devices will not change existing connections.
 
-**Connection Parameters**
+### Connection Parameters
 
 
 
-**Application Design**
+### Application Design
 
-**Required Attention**
+### Required Attention
 
 ---
 <p align="right">[[Home|User Manual]] | [[Prev|Manual Overview]] | [[Next|Client Manual]]
