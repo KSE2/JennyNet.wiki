@@ -17,6 +17,7 @@ Connection-parameters are a tool to fine-tune the behaviour of a `Connection` th
 
 
 ### Application Design
+There are design alternatives which should be considered when setting the *JennyNet* layer into use. After choosing on and setting up design alternatives, the application should proceed with setting the global connection-parameters by modifying `JennyNet.getDefaultParameters()`, which returns `ConnectionParameters`, initially set to a standard edition. If objects are to be transmitted, the application proceeds to registering the classes used into one ore more default serialisation devices. There is one default serialisation available per serialisation method. 
 
 ### Required Attention
 
