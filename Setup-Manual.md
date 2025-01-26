@@ -61,7 +61,35 @@ These decisions are realised via methods of the `JennyNet` static class or in co
     Server server = new Server(25000);
     server.addListener(new OurServerListener());
 
-#### Example 
+#### Example for Kryo-Serialisation, Special Output-Threads and Event Polling
+----
+    // we don't allow for file-transfers (do nothing)
+    // we use the Kryo serialisation (method 1)
+    JennyNet.setDefaultSerialisationMethod(1);
+
+    // we opt for using individual output-threads for event dispatching
+    ConnectionParameters defaultPar = JennyNet.getDefaultParameters();
+    defaultPar.setDeliverThreadUsage(ThreadUsage.INDIVIDUAL);
+
+    // we adjust CONFIRM-TIMEOUT and DELIVER-TOLERANCE
+    defaultPar.setConfirmTimeout()(60000);
+    defaultPar.setDeliverTolerance(30000);
+
+    // we register two classes to be used for sending objects
+    Serialization ser = JennyNet.getDefaultSerialisation(1);
+    ser.registerClass(OurCommands.class);
+    ser.registerClass(OurResults.class);
+
+    // when creating a connection we wrap it into the poll-service
+    // a user-thread then calls 'pollBay.take()' in a loop (rendering the next ConnectionEvent)
+    Client client = new Client();
+    ConnectionPollService pollBay = new ConnectionPollService(client);
+
+    // when creating a server we set the signaling-method 'ACCEPT'
+    // a user-thread then calls 'server.accept()' in a loop (rendering the next incoming ServerConnection)
+    Server server = new Server(25000);
+    server.setSignalMethod(ServerSignalMethod.ACCEPT);
+
     
 ---
 <p align="right">[[Home|User Manual]] | [[Prev|Manual Overview]] | [[Next|Client Manual]]
