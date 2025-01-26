@@ -30,8 +30,38 @@ Design alternatives consist of the following decisions
 These decisions are realised via methods of the `JennyNet` static class or in connection-parameters. In case ot the server, the method `Server.setSignalMethod()` is to be used.
 
 ### Examples
+#### Standard Design Example including File-Transfers and Listeners
+----
+    // this example decides for listeners to receive events from servers and connections
+    // we use the default for output-thread usage (global single)
+    // we use the default serialisation method (0 = Java-serialisation)
+    // we allow file-transfers and set a generic landing folder for incoming
+    ConnectionParameters defaultPar = JennyNet.getDefaultParameters();
+    defaultPar.setFileRootDir(new File("/home/hans/landing-files"));
 
+    // we fix a parcel-size for our application and enhance the capacity of queues
+    defaultPar.setTransmissonParcelSize(128000);
+    defaultPar.setObjectQueueCapacity(500);
 
+    // we activate ALIVE sending and IDLE-STATE checking (connection services)
+    defaultPar.setAlivePeriod(120000);
+    defaultPar.setIdleThreshold(1000);
 
+    // we register two classes to be used for sending objects
+    Serialization ser = JennyNet.getDefaultSerialisation(0);
+    ser.registerClass(OurCommands.class);
+    ser.registerClass(OurResults.class);
+
+    // when creating a connection we add our connection-listener
+    Client client = new Client();
+    client.addListener(new OurConnectionListener());
+
+    // when creating a server we add our server-listener
+    // the server-listener then adds connection-listeners to incoming connections
+    Server server = new Server(25000);
+    server.addListener(new OurServerListener());
+
+#### Example 
+    
 ---
 <p align="right">[[Home|User Manual]] | [[Prev|Manual Overview]] | [[Next|Client Manual]]
