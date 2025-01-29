@@ -8,8 +8,8 @@ JennyNet User Manual
 [[Connections|Connections Manual]]  
 [[Sending Objects|sending objects]] -- to be done --  
 [[Transmitting Files|sending files]] -- to be done --  
-[[Parameter Settings|Parameter Settings]]  
 [[Transmission Speed|Transmission Speed]]  
+[[Parameter Settings|Parameter Settings]]  
 [[Error Codes|error codes]]  
 
 ---
