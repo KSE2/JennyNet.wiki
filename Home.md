@@ -4,7 +4,7 @@ JennyNet Portal
 
 **Documents**
 - [[User Manual|User Manual]]
-- [[Roadmap|Roadmap]]
+- [[Announcements|Announcements]]
 
 **External References**
 - [[Kryo|https://github.com/EsotericSoftware/kryo/wiki/Kryo-v4]] Java object serialisation
