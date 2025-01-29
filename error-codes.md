@@ -41,4 +41,6 @@ Code | Occurrence | Impact | Meaning
 207 | Object Transmission Sender | harmless |  Object de-serialisation failed at receiver (various causes).
 209 | Object Transmission Sender | harmless |  Remote has no object reception.
 
+---
+<p align="right">[[Home|User Manual]] | [[Prev|Parameter Settings]] | [[Next|]] 
 
