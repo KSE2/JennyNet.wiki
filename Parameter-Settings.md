@@ -24,5 +24,7 @@ TRANSFER_ROOT_PATH</font> | File | null | root directory for incoming file trans
 TEMP_DIRECTORY</font> | File | TEMP | definition for TEMP directory. File transmissions may be stored in this directory before being made available to the application. Default is System.property "java.io.tmpdir".
 *CODING_CHARSET | Charset | UTF-8 | text encoding used layer internal only. Must be identical on both sides of a connection. (Does not affect object serialisation.)
 
+---
+<p align="right">[[Home|User Manual]] | [[Prev|Transmission Speed]] | [[Next|Error Codes]] 
 
 
