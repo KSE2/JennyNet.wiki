@@ -41,4 +41,6 @@ As a base rule any successful speed setting on a connection operates on both sid
 
 There are two standard values to be noted: "-1" stands for "no limitation active" (or speed setting off) and "0" stands for transmission muted. In the latter state no transmission occurs while affected connections still remain connected (and ALIVE signals in operation). The Connection interface may still accept objects for sending until the queues become full. The connection resumes orderly after the zero state is abandoned.
 
+---
+<p align="right">[[Home|User Manual]] | [[Prev|Connections Manual]] | [[Next|Parameter Settings]] 
 
