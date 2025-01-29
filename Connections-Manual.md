@@ -47,6 +47,6 @@ Connections can be actively closed by any communication side by the *Connection.
 * ongoing signal and object send transmissions are completed before the *Connection* is closed on the remote side and the socket locally
     
 ---
-<p align="right">[[Home|User Manual]] | [[Prev|Connections Manual]] | [[Next|Transmission Speed]] 
+<p align="right">[[Home|User Manual]] | [[Prev|Server Manual]] | [[Next|Transmission Speed]] 
 
     
