@@ -3,14 +3,16 @@ Server Service
 
 **Strategy**
 
-The <code>Server</code> class provides the facility to receive and answer connection attempts to a system coming in from the Internet. The server owns a socket which only deals with the reception of new connections; this is called the "server-socket". Upon incoming requests it creates new connections, which have their own sockets, and renders them to the application for communication. Thus a multitude of connections to different remote clients can originate from a single server instance. Even for a single peer-to-peer communication setup you have to use the <code>Server</code> class to receive a call from the partner. In that generic strategy only two things have to be established: a definition of the server's Internet service address and a method to fetch new connections from the server. In short, the <code>Server</code> class functions as a <code>Connection</code> broker and does not communicate itself. In contrast, all data communication with the clients takes place on the connections rendered by the server.
+The `Server` class provides the facility to receive and answer connection attempts from the Internet, which are directed to a host and a port-address. The server owns a socket which only deals with the reception of new connections; it is called the "server-socket". Upon incoming requests to its address, it creates new connections, which have their own sockets, and renders them to the application for communication. Alternatively, the request can be rejected. A multitude of connections to different remote clients can originate from a single server instance. These connections all show the server-address as their local Internet-address. *JennyNet* keeps track of all active server-connections, which can be retrieved from the `Server` instance. For a single peer-to-peer communication setup the <code>Server</code> is used in the same manner. 
+
+Due to the generic strategy of `Server`, only two things have to be established: a definition of its Internet service address and a method to deal with new connection attempts. In short, the <code>Server</code> class functions as a <code>Connection</code> broker. In contrast, all data communication with the clients takes place on the connections rendered thereof.
 
 **Preparations**
 A Server instance can be created either bound to a local port and Internet address or unbound. However, a Server must be bound before it can be started and become operational.
 
+**Creating a Server**
 
 ----
-    :::java
     // creates an unbound server instance
     Server server = new Server();
 
@@ -32,7 +34,11 @@ A Server instance can be created either bound to a local port and Internet addre
     Server server = new Server();
     server.bind(address);
 
-    // add a listener to server events
+    // choose one of the methods to get notified about new connections
+    server.setSignalMethod(ServerSignalMethod.ACCEPT);
+    server.setSignalMethod(ServerSignalMethod.LISTENER);
+
+    // optionally add a listener for server events
     ServerListener serverListener = new OurServerListener();
     server.addListener(serverListener);    
 
