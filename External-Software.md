@@ -1,4 +1,15 @@
-External Software Notice
+## External Software ##
+
+Currently we take use of the following external Java packages to make the "Kryo" serialisation happen. 
+<br>These packages are not required if only the Java standard serialisation is used.
+
+- kryo-4.0.3.jar
+- minlog-1.3.0
+- objenesis-3.4.jar
+- reflectasm-1.11.5-all.jar
+
+
+Legal Software Notice
 ----------------
 
 **Kryo 4.0.3**  
