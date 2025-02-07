@@ -9,7 +9,7 @@ All rights reserved.
 License: [BSD-3-clause](http://opensource.org/licenses/BSD-3-Clause)
 </i>
 
-**ASM 4.0**  
+**ASM 5.1**  
 <font color="brown">On behalf of the [ASM](http://asm.ow2.org/) project the following legal notice is published:</font>  
 <i>Copyright (c) 2012 by France Télécom
 All rights reserved.
@@ -17,7 +17,7 @@ All rights reserved.
 License: [BSD-3-clause](http://opensource.org/licenses/BSD-3-Clause)
 </i>
 
-**Objenesis 2.1**  
+**Objenesis 3.4**  
 <font color="brown">On behalf of the [Objenesis](http://objenesis.org/) project the following legal notice is published:</font>  
 _Copyright (c) 2003-2013, Objenesis Team and all contributors_
 
