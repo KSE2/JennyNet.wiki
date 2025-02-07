@@ -24,6 +24,9 @@ Main Features:
 * JennyNet requires a <u>Java Virtual Machine (JRE) of version 1.8</u> or higher.
 * JennyNet requires external software for the optional use of Kryo-serialisation. [[External Packages|External Software]]
 
+**Installation**
+
+JennyNet comes in two alternative packages: "jennynet-VERSION.jar" (stand-alone, 150 KiB) and "jennynet-all-VERSION.jar" (with dependencies, 600 KiB). The smaller package enables all functions, using Java-serialisation (the Java default serialisation framework). The larger package enables the additional Kryo-serialisation, which demands external software already contained in the package. If control is wished over external packages then the small "jennynet" package should be declared and complemented manually with external software packages.
 
 ---
 <p align="right">[[Home|User Manual]] | [[Prev|User Manual]] | [[Next|Setup Manual]]
