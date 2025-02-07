@@ -10,7 +10,7 @@ A connection offers services to an application. The first communication services
 
 ***File Transfer*** requires for the receiving layer to define a "landing zone" for incoming files. The zone has to be named as a writeable folder in the file-system; it is set as property TRANSFER_ROOT_PATH in a connection's parameters (`ConnectionParameters.setFileRootDir()`). The sending layer has no restrictions to send files.
 
-***Object Transfer*** requires the classes of objects to be transferred to be registered at the serialisation devices of both involved connections.  Serialisation devices are objects of the *Serialization* interface which are associated to a connection. These objects realise serialisation and de-serialisation of transfer-objects and take on the registrations of their types. The registration can be performed specialising at a particular connection or on a generic level in the `JennyNet` class, where default serialisation devices can be retrieved and used. The default devices are copied into connections when these are instantiated. Later modifications of default devices will not become vaild for existing connections.
+***Object Transfer*** requires the classes of objects to be transferred to be registered at the serialisation devices of both involved connections.  Serialisation devices are objects of the `Serialization` interface which are associated to a connection. These objects realise serialisation and de-serialisation of transfer-objects and take on the registrations of their types. The registration can be performed specialising at a particular connection or on a generic level in the `JennyNet` class, where default serialisation devices can be retrieved and used. The default devices are copied into connections when these are instantiated. Later modifications of default devices will not become vaild for existing connections.
 
 ### Connection Parameters
 Connection-parameters are a tool to fine-tune the behaviour of a `Connection` through setting parameter values or activating special services which the implementation is capable of. Connection-parameter sets are available at different places and abstraction levels. Each connection has its own set of parameters which can be adjusted to special needs. In the beginning, when a connection is initialised, a copy of a current default parameter set is created and placed into the connection. These generic sets are available at 1) `JennyNet` global class, referred to by `Client` and `Server`, and 2) each `Server` instance, referred to by `ServerConnection`. By modifying properties in the generic sets at an early time, the application can avoid to set each individual connection with identical values.
@@ -20,14 +20,14 @@ There are design alternatives which should be considered when setting the *Jenny
 
 Design alternatives consist of the following decisions
 - whether events from a single connection are received through a listener (`ConnectionListener`) or through polling
-- whether an individual output thread is used for each connection or a generic single
+- whether an individual output thread for events is used by each connection or a generic single
 - whether a custom serialisation method is to be added
-- what serialisation method is the default method
+- what serialisation method is the default method (2 implemented methods available)
 - whether incoming file-transfers are allowed
 - whether incoming file-transfers are stored in a generic folder or a special folder for each connection
 - Server: whether incoming connections are signaled to the application via `ServerListener` or the `Server.accept()` method (polling)
 
-These decisions are realised via methods of the `JennyNet` static class or in connection-parameters. In case ot the server, the method `Server.setSignalMethod()` is to be used.
+These decisions are realised via methods of the `JennyNet` static class or in connection-parameters. In case of the server, the method `Server.setSignalMethod()` is to be used.
 
 ### Examples
 #### Standard Design Example including File-Transfers and Listeners
@@ -56,10 +56,13 @@ These decisions are realised via methods of the `JennyNet` static class or in co
     Client client = new Client();
     client.addListener(new OurConnectionListener());
 
-    // when creating a server we add our server-listener
-    // the server-listener then adds connection-listeners to incoming connections
+    // when creating a server we add our server-listener (dealing with new connections)
     Server server = new Server(25000);
     server.addListener(new OurServerListener());
+
+    // optionally we can add a connection-listener to the server
+    // the server then adds the given connection-listeners to new connections
+    server.addConnectionListener(new OurServerConnectionListener());
 
 #### Example for Kryo-Serialisation, Special Output-Threads and Event Polling
 ----
