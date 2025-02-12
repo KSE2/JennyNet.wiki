@@ -2,7 +2,6 @@
 
 Valid for package version **1.0.0** where not otherwise noted.  
 This is a list of integer error codes which may emerge in replies of the *JennyNet* network layer.  
-"Impact" refers to consequences on procedural layer stability.
   
 Code | Occurrence | Meaning
 ----- | ------- | ------------------
