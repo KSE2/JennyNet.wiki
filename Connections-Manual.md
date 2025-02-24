@@ -26,14 +26,15 @@ If a `ConnectionListener` is used for event reception, the layer  ensures that o
 [[Transmitting Files|Transmitting Files]] -- to be done --
 
 ### Operation States ###
-A connection is always in a single `Connection.ConnectionState` (we also call the operation-states). The operation states are (UNCONNECTED, CONNECTED, SHUTDOWN, CLOSED). A connection starts with UNCONNECTED; its transgression of states is unidirectional and non-cyclic. If CLOSED is reached the connection instance is not usable any more. Of special attention is state SHUTDOWN. This state is entered when a regular `close()` method has been called on the `Connection` interface, or when an error occurs which allows for continuation of transmission. In the SHUTDOWN state the connection continues working on its send-orders, transmitting data until all outstanding orders are finished. After this it enters the CLOSED state. The SHUTDOWN state is mirrored at the opposite communication point (connection) so that both sides are in the same state. The state prohibits new sending orders.
+A connection is always in a single `Connection.ConnectionState` (we also call the operation-states). The operation states are (UNCONNECTED, CONNECTED, SHUTDOWN, CLOSED). A connection starts with UNCONNECTED; its transgression of states is unidirectional and non-cyclic. If CLOSED is reached the connection instance is not usable any more. Of special attention is state SHUTDOWN. This state is entered when a regular `close()` method has been called on the `Connection` interface, or when an error occurs which allows for continuation of transmission. In the SHUTDOWN state, both ends of the connection continue working on their send-orders, transmitting data until all outstanding orders are finished. After both sides are finished, they both enter the CLOSED state. The SHUTDOWN and the CLOSED state are mirrored at the opposite communication point (connection) so that both sides are in the same state. In the SHUTDOWN state the user is restricted to receiving data while sending is prohibited.
 
---- **OVERHAUL BOUNDARY** ---  text below this boundary is marked *insecure* ---
 ### Disconnection ###
 
-A [Connection](https://github.com/JanetHunt/jennynet/blob/master/src/org/janeth/jennynet/intfa/Connection.java) is valid for communication until it is disconnected. Once a connection is disconnected it becomes invalid and cannot be re-established; the instance has to be dropped and a new *Client* set up on the client side if communication is to be continued. On the server side, a *Connection* can only be accepted but not created.
+A `Connection` is valid for active communication (user interaction) only in operation state CONNECTED. In the regular case disconnection of the socket is performed when all data from send orders have been exchanged and the `close()` command is given on any side of the connection. Disconnection can also occur from technical reasons, e.g network interruption. In this case case the CLOSED state is immediately assumed and an error condition is indicated. 
 
-Disconnection can occur for various reasons ranging from technical issues to decisive action of any one of the two communication sides. Disconnection is indicated to the user over the *ConnectionListener.disconnected* method. The parameters of this method supply information about the type of cause involved ([[Error Codes]]) and, if lucky, a text message. On attempts to send objects over a disconnected *Connection* a *ClosedConnectionException*  is thrown.
+If the CLOSED state is entered, a `Connection` instance has to be dropped and a new `Client` set up if communication is to be continued. Note that on the server side a connection cannot be reestablished actively as the `Server` can only accepted but not create new connections.
+
+Disconnection is indicated to the user over the `ConnectionListener.closed()` method. The parameters of this method supply information about the type of cause involved ([[Error Codes]]) and, if lucky, a text message. Attempts to issue send-orders at a closed `Connection` are prompted by a `ClosedConnectionException`.
 
     /** Called when the remote end is no longer connected. 
     * 
@@ -41,7 +42,10 @@ Disconnection can occur for various reasons ranging from technical issues to dec
     * @param cause int code for cause of disconnection if available
     * @param message String message about cause of disconnection if available
     */
-    public void disconnected (Connection connection, int cause, String message);
+    public void closed (Connection connection, int cause, String message);
+
+
+--- **OVERHAUL BOUNDARY** ---  text below this boundary is marked *insecure* ---
 
 ### Closing Connections ###
 
