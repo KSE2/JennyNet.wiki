@@ -14,7 +14,7 @@ JennyNet Portal
 
 ----------
 **Legal Notices**
-- JennyNet License: GNU GPL 3.0
+- JennyNet License: GNU AGPL 3.0
 - [[External Software|External Software]]
 
 
