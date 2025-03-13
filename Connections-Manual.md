@@ -45,17 +45,12 @@ Disconnection is indicated to the user over the `ConnectionListener.closed()` me
     public void closed (Connection connection, int cause, String message);
 
 
---- **OVERHAUL BOUNDARY** ---  text below this boundary is marked *insecure* ---
-
 ### Closing Connections ###
 
-Connections can be actively closed by any communication side by the *Connection.close()* method. This relays a "Disconnected" event to local connection listeners and the closing of this connection on the remote station. The contract on closed connections is that 
+Connections can be programmatically closed by any communication side with various methods. `Connection.close()` induces the connection SHUTDOWN state as described earlier. This is a semi-closed state and after all remaining data has been exchanged the connection assumes the CLOSED state. Both states are indicated to the connection-listeners. With `Connection.closeHard()` the connection can be forced to close immediately while indicating an error condition. The SHUTDOWN state is skipped and CLOSED directly assumed.
 
-* registered local *ConnectionListener* receive a Disconnected event immediately
-* ongoing file transmissions are immediately and completely broken
-* ongoing signal and object receive transmissions are broken and never reported
-* ongoing signal and object send transmissions are completed before the *Connection* is closed on the remote side and the socket locally
-    
+There are three methods to control the time a connection spends in SHUTDOWN state. With `Connection.closeAndWait(long)` the closing state is induced while the method waits for the given amount of time until CLOSED state is reached. A hard closure of the connection with an error code is performed if the given time is exceeded. The other control methods are `waitForClosed(long)` and `waitForDisconnect(long)`; both of them do not imply the close-command.
+
 ---
 <p align="right">[[Home|User Manual]] | [[Prev|Server Manual]] | [[Next|Transmission Speed]] 
 
