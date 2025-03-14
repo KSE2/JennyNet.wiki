@@ -52,6 +52,6 @@ Connections can be programmatically closed by any communication side with variou
 There are three methods to control the time a connection spends in SHUTDOWN state. With `Connection.closeAndWait(long)` the closing state is induced while the method waits for the given amount of time until CLOSED state is reached. A hard closure of the connection with an error code is performed if the given time is exceeded. The other control methods are `waitForClosed(long)` and `waitForDisconnect(long)`; both of them do not imply the close-command.
 
 ---
-<p align="right">[[Home|User Manual]] | [[Prev|Server Manual]] | [[Next|Transmission Speed]] 
+<p align="right">[[Home|User Manual]] | [[Prev|Server Manual]] | [[Next|Special Services]] 
 
     
