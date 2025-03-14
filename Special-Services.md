@@ -1,16 +1,16 @@
-Transmission Speed and Volume
+Special Services
 ===
---- **OVERHAUL BOUNDARY** ---  text below this boundary is marked *insecure* ---
 ### Transmission Speed
 
 
-JennyNet allows to limit the transmission speed of connections, either on a global setting or individual per connection. This enables the application to react meaningful to overload situations by reducing transmission speed for all clients, or for particular clients if so wished. In combination with a data volume control, which can be applied to each connection, a speed setting may also be part of a reaction to irregular transmission behaviours of a single client, e.g. when malicious attacks are performed.
+*JennyNet* allows to limit the transmission speed of connections individually per `Connection` or as pre-setting on a global level valid for following new connections. On the `Server` it is possible to multiplex TEMPO settings to all server-connections. This facility enables the application to apply strategies of communication depending on situations of overload or security concern by reducing transmission speed for all clients, or for particular clients if so wished.
 
-**Combined Setting with Parcel Volume**
+--- **OVERHAUL BOUNDARY** ---  text below this boundary is marked *insecure* ---
 
-Transmission speed can be set in two ways: either via the connection parameters or directly through *setTempo(int)* on the connection. The setting in connection parameters offers a complexity with the global parameter settings. The contract is that a setting with *setTempo()* does not modify the parameter value, while a setting in connection parameters also implies a *setTempo()*  on the connection speed. Global parameter settings only become active on new connections that come into life after the setting occurred. The Server has a method to set tempo to all available connections.
+**Setting Practice**
 
-    :::java
+Transmission speed can be set in two ways: either via the `ConnectionParameters` or directly through `Connection.setTempo(int)`. The setting in connection-parameters offers a setting variant with abstract-level parameter settings. The setting with `setTempo()` does not modify the value in connection-parameters, while a setting in connection-parameters also implies a *setTempo()*  on the connection speed. Global parameter settings only become active on new connections that come into life after the setting occurred. The Server has a method to set tempo to all available connections.
+
     Connection connection;
     ...
     // method 1
