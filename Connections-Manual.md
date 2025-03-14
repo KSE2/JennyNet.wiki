@@ -20,11 +20,11 @@ If a `ConnectionListener` is used for event reception, the layer  ensures that o
 
 -- to be done --
 
-### Sending Data ###
+<!--### Sending Data ###
 
 [[Sending Objects|Sending Objects]] -- to be done --  
 [[Transmitting Files|Transmitting Files]] -- to be done --
-
+-->
 ### Operation States ###
 A connection is always in a single `Connection.ConnectionState` (we also call the operation-states). The operation states are (UNCONNECTED, CONNECTED, SHUTDOWN, CLOSED). A connection starts with UNCONNECTED; its transgression of states is unidirectional and non-cyclic. If CLOSED is reached the connection instance is not usable any more. Of special attention is state SHUTDOWN. This state is entered when a regular `close()` method has been called on the `Connection` interface, or when an error occurs which allows for continuation of transmission. In the SHUTDOWN state, both ends of the connection continue working on their send-orders, transmitting data until all outstanding orders are finished. After both sides are finished, they both enter the CLOSED state. The SHUTDOWN and the CLOSED state are mirrored at the opposite communication point (connection) so that both sides are in the same state. In the SHUTDOWN state the user is restricted to receiving data while sending is prohibited.
 
