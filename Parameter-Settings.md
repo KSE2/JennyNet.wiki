@@ -25,6 +25,6 @@ TEMP_DIRECTORY | File | TEMP | definition for a TEMP directory. Default is Syste
 CODING_CHARSET* | Charset | UTF-8 | text encoding used layer internally only. Must be identical on both sides of a connection. Does not affect object serialisation.
 
 ---
-<p align="right">[[Home|User Manual]] | [[Prev|Transmission Speed]] | [[Next|Error Codes]] 
+<p align="right">[[Home|User Manual]] | [[Prev|Special Services]] | [[Next|Error Codes]] 
 
 
