@@ -36,7 +36,11 @@ The base rules for speed settings of a connection is that a) both sides of the c
 
 For the actual speed-values there are two standard values to be noted: "-1" stands for "no limitation" (or speed setting off) and "0" stands for transmission muted. In the latter state no transmission occurs while affected connections still remain connected (and ALIVE signals in operation). The Connection interface may still accept objects for sending until the queues become full. The connection resumes orderly after the zero state is abandoned.
 
+### 2.  ALIVE Signaling ###
 
+ALIVE signals exchanged between communication ends are a traditional method to avoid automatic shutdown of sockets when they had no traffic over a lengthy time. Whether this actually happens depends on the context of the host machines involved. In _JennyNet_ ALIVE signaling can be requested by a connection from its remote end. Whether ALIVE signals are actually received cannot be discriminated in connection's events or states and a connection's operations are not disturbed by the exchange.
+
+By default there are no signals exchanged. Requesting ALIVE signals is performed with `ConnectionParameters.setAlivePeriod(int value)` and a value above zero. The value is the period of signal sending in milliseconds. The layer corrects the argument to minimum and maximum values if required. Value zero switches off ALIVE signals from remote. It has to be noted that requesting ALIVE signals from remote does not imply that such signals are sent by the local layer.
 
 ---
 <p align="right">[[Home|User Manual]] | [[Prev|Connections Manual]] | [[Next|Parameter Settings]] 
