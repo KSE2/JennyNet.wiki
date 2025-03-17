@@ -59,7 +59,6 @@ A typical code for dealing with incoming connections then would look like this:
 
 ---
 
-    :::java
       server.addListener( new DefaultServerListener() {
          
          @Override
@@ -91,7 +90,6 @@ A code snippet for dealing connections within a dedicated server thread and with
 
 ---
     
-    :::java
            try {
               // create the server and set ACCEPT method
               Server server = new Server(portNumber);
@@ -130,7 +128,6 @@ A code snippet for dealing connections within a dedicated server thread and with
 After starting a <code>Connection</code> rendered by a <code>Server</code> instance, they function logically independent of the server and from each other. For a server application it is not even required to keep references to open connections, and it could possibly just react to connection events reported at the <code>ConnectionListener</code> interface. Where a more active role is played by the server, it would suffice to keep the UUID identifiers of the connections involved. This is made possible as the <code>Server</code> class of *JennyNet* keeps a register of open connections, and the application can at any time retrieve connections, single by their UUID value, or collective as an array of registered connections. When a connection closes, no matter what the cause, it is automatically removed from the registry. To give the user control of this membership, connections may be removed from or added to this registry arbitrarily with methods <code>removeConnection(Connection)</code> and <code>addConnection(Connection)</code>.
 
 ---
-    :::java
     /** Send a priority text to given connection (UUID). */
     boolean sendStringImmediate(UUID connection_UUID, String text) {
         Connection c = server.getConnection(connection_UUID);
